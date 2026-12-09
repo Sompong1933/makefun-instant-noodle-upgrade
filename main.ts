@@ -28,6 +28,9 @@ if (ENTRY.includes("\n") || ENTRY.includes("\r")) {
 if (ENTRY.length < 1 || ENTRY.length > 180) {
   throw new Error(`entry must be 1-180 characters, got ${ENTRY.length}`);
 }
+if (ENTRY !== ENTRY.trim() || ENTRY.includes("  ")) {
+  throw new Error("entry must not have leading/trailing whitespace or double spaces");
+}
 const sentenceEnders = (ENTRY.match(/[.!?]/g) || []).length;
 if (sentenceEnders !== 1 || !/[.!?]$/.test(ENTRY)) {
   throw new Error("entry must be exactly one sentence");
